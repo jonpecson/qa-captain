@@ -1,0 +1,56 @@
+{
+  "name": "qa-captain",
+  "version": "0.1.0",
+  "description": "Turn branch diffs into QA-ready test plans. Local-first CLI that prepares structured change-analysis bundles for Claude Code.",
+  "type": "module",
+  "bin": {
+    "qa-captain": "dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx src/cli.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "keywords": [
+    "qa",
+    "testing",
+    "git",
+    "diff",
+    "claude",
+    "test-plan",
+    "handoff",
+    "cli"
+  ],
+  "author": "John Anthony Pecson",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jonpecson/qa-captain.git"
+  },
+  "homepage": "https://github.com/jonpecson/qa-captain#readme",
+  "bugs": {
+    "url": "https://github.com/jonpecson/qa-captain/issues"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "files": [
+    "dist"
+  ],
+  "dependencies": {
+    "commander": "^13.1.0",
+    "picocolors": "^1.1.1",
+    "yaml": "^2.7.1",
+    "zod": "^3.24.4"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.17",
+    "prettier": "^3.5.3",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.3"
+  }
+}

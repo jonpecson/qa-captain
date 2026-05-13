@@ -1,0 +1,5 @@
+# Generated context (per-prepare run)
+context/
+
+# Generated reports (per-handoff run)
+reports/

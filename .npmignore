@@ -1,0 +1,7 @@
+src/
+tests/
+.prettierrc
+vitest.config.ts
+tsconfig.json
+.github/
+*.test.ts
