@@ -35,4 +35,12 @@ describe('paths', () => {
   it('resolves claudeCommandPath', () => {
     expect(paths.claudeCommandPath(root)).toBe('/repo/.claude/commands/qa-handoff.md');
   });
+
+  it('resolves claudeSkillDir', () => {
+    expect(paths.claudeSkillDir(root)).toBe('/repo/.claude/skills/qa-handoff');
+  });
+
+  it('resolves claudeSkillPath', () => {
+    expect(paths.claudeSkillPath(root)).toBe('/repo/.claude/skills/qa-handoff/SKILL.md');
+  });
 });

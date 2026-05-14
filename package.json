@@ -1,6 +1,6 @@
 {
   "name": "qa-captain",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Turn branch diffs into QA-ready test plans. Local-first CLI that prepares structured change-analysis bundles for Claude Code.",
   "type": "module",
   "bin": {

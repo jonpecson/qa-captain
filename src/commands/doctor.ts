@@ -84,16 +84,26 @@ export async function doctorCommand(): Promise<void> {
       });
     }
 
-    // Check Claude command
-    if (await exists(paths.claudeCommandPath(repoRoot))) {
+    // Check Claude Skill (preferred) and legacy command
+    const hasSkill = await exists(paths.claudeSkillPath(repoRoot));
+    const hasLegacyCommand = await exists(paths.claudeCommandPath(repoRoot));
+
+    if (hasSkill) {
       checks.push({
-        name: 'Claude command',
+        name: 'Claude Skill',
         status: 'pass',
-        message: '.claude/commands/qa-handoff.md',
+        message: '.claude/skills/qa-handoff/SKILL.md',
+      });
+    } else if (hasLegacyCommand) {
+      checks.push({
+        name: 'Claude Skill',
+        status: 'warn',
+        message:
+          'Legacy command found but no Skill. Run "qa-captain init --force" to install the Skill.',
       });
     } else {
       checks.push({
-        name: 'Claude command',
+        name: 'Claude Skill',
         status: 'warn',
         message: 'Missing — run "qa-captain init"',
       });

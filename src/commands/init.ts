@@ -4,7 +4,7 @@ import { getRepoRoot } from '../core/git.js';
 import { ensureDir, writeIfNotExists, writeForce } from '../core/files.js';
 import * as paths from '../core/paths.js';
 import { defaultConfigYml } from '../templates/config.js';
-import { claudeCommandTemplate } from '../templates/claude-command.js';
+import { claudeSkillTemplate } from '../templates/claude-skill.js';
 import { productMd, architectureMd, testConventionsMd } from '../templates/project-context.js';
 
 interface InitOptions {
@@ -43,7 +43,7 @@ export async function initCommand(options: InitOptions): Promise<void> {
   await ensureDir(paths.promptsDir(repoRoot));
   await ensureDir(paths.reportsDir(repoRoot));
   await ensureDir(paths.projectContextDir(repoRoot));
-  await ensureDir(paths.claudeCommandsDir(repoRoot));
+  await ensureDir(paths.claudeSkillDir(repoRoot));
 
   // Write .qa-captain/.gitignore
   await track(
@@ -62,8 +62,8 @@ export async function initCommand(options: InitOptions): Promise<void> {
     testConventionsMd,
   );
 
-  // Write Claude command
-  await track(paths.claudeCommandPath(repoRoot), claudeCommandTemplate);
+  // Write Claude Skill
+  await track(paths.claudeSkillPath(repoRoot), claudeSkillTemplate);
 
   // Summary
   console.log(pc.green(pc.bold('\nQA Captain initialized!')));

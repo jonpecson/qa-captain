@@ -9,7 +9,7 @@ QA Captain bridges the gap between "code complete" and "ready for QA." It:
 1. **Analyzes** your branch diff against the base branch
 2. **Prepares** a structured context bundle (diff, file list, commits, metadata)
 3. **Generates** a dynamic prompt optimized for Claude Code
-4. **Produces** a comprehensive QA test plan via the `/qa-handoff` slash command
+4. **Produces** a comprehensive QA test plan via the `/qa-handoff` Skill
 
 ## Install
 
@@ -32,7 +32,7 @@ qa-captain init
 #    .qa-captain/project-context/test-conventions.md
 
 # 3. On a feature branch, prepare the context
-qa-captain prepare
+qa-captain prepare --base main --intent "Add subscription cancellation flow"
 
 # 4. In Claude Code, generate the QA report
 /qa-handoff
@@ -42,7 +42,7 @@ qa-captain prepare
 
 ### `qa-captain init`
 
-Initialize QA Captain in your git repository. Creates the `.qa-captain/` directory structure, config file, project context starters, and the Claude Code `/qa-handoff` command.
+Initialize QA Captain in your git repository. Creates the `.qa-captain/` directory structure, config file, project context starters, and installs the Claude Code `/qa-handoff` Skill.
 
 ```bash
 qa-captain init          # Skip existing files
@@ -74,6 +74,35 @@ qa-captain doctor
 
 Print the version number.
 
+## Claude Code Skill
+
+`qa-captain init` installs a project-level Claude Code Skill at:
+
+```
+.claude/skills/qa-handoff/SKILL.md
+```
+
+This Skill is invoked with `/qa-handoff` in Claude Code. It reads the prepared context from `.qa-captain/context/` and generates a detailed QA handoff report.
+
+### Passing extra instructions
+
+You can pass optional focus areas when invoking the Skill:
+
+```
+/qa-handoff focus especially on push notification deep links and cold-launch behavior
+```
+
+The Skill will incorporate these as additional QA focus while still relying on the prepared context as the primary evidence.
+
+### What the Skill does
+
+1. Reads prepared context (diff, file list, commits, metadata)
+2. Reads the generated prompt contract
+3. Inspects the wider repository for affected flows and regression risk
+4. Generates both a Markdown test plan and a JSON report
+5. Writes reports to `.qa-captain/reports/`
+6. Prints a summary in chat (risk level, test count, ambiguities)
+
 ## Configuration
 
 Edit `.qa-captain/config.yml`:
@@ -104,9 +133,9 @@ risk_keywords:
 
 Fill in the project context files to give Claude Code domain knowledge:
 
-- **`product.md`** — What the product does, key user flows, business rules
-- **`architecture.md`** — Tech stack, components, data flow, integrations
-- **`test-conventions.md`** — Test environments, tools, known limitations
+- **`product.md`** -- What the product does, key user flows, business rules
+- **`architecture.md`** -- Tech stack, components, data flow, integrations
+- **`test-conventions.md`** -- Test environments, tools, known limitations
 
 The more context you provide, the better the QA reports.
 
@@ -132,7 +161,30 @@ The more context you provide, the better the QA reports.
 ├── context/                # Generated per prepare (gitignored)
 ├── prompts/                # Generated prompts
 └── reports/                # Generated reports (gitignored)
+
+.claude/
+└── skills/
+    └── qa-handoff/
+        └── SKILL.md        # Claude Code Skill (committed)
 ```
+
+## Migrating from v0.1.x
+
+QA Captain v0.2.0 switches the recommended Claude Code integration from legacy project commands to native Claude Skills.
+
+Existing `.claude/commands/qa-handoff.md` files continue to work, but new installs generate:
+
+```
+.claude/skills/qa-handoff/SKILL.md
+```
+
+To install the latest Skill integration:
+
+```bash
+qa-captain init --force
+```
+
+Skills take precedence over commands when both share the same slash name.
 
 ## License
 

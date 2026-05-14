@@ -31,3 +31,11 @@ export function claudeCommandsDir(repoRoot: string): string {
 export function claudeCommandPath(repoRoot: string): string {
   return path.join(claudeCommandsDir(repoRoot), 'qa-handoff.md');
 }
+
+export function claudeSkillDir(repoRoot: string): string {
+  return path.join(repoRoot, '.claude', 'skills', 'qa-handoff');
+}
+
+export function claudeSkillPath(repoRoot: string): string {
+  return path.join(claudeSkillDir(repoRoot), 'SKILL.md');
+}
